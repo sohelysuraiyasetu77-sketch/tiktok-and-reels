@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17131f">
+  <meta name="description" content="Digital Motion public portal">
+  <title>Digital Motion</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span>DM</span> Digital Motion</a>
+    <nav aria-label="Public navigation">
+      <a href="#features">Discover</a>
+      <a href="#creators">Creators</a>
+      <a href="../admin/index.html">Admin</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SHORT VIDEOS · LIVE · COMMUNITY</p>
+        <h1>Make a moment.<br><span>Move the world.</span></h1>
+        <p class="lead">Watch, create and share short videos in a community built around good ideas and real people.</p>
+        <div class="actions"><a class="primary" href="#features">Explore</a><button type="button" id="join-button">Join when sign-in is connected</button></div>
+      </div>
+      <div class="preview" aria-label="Digital Motion sample preview">
+        <div class="card"><b>🌅</b><strong>@maya.moves</strong><small>Golden hour kind of day</small></div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <p class="eyebrow">PUBLIC EXPERIENCE</p>
+      <h2>A feed for your kind of fun.</h2>
+      <div class="grid">
+        <article><h3>Short videos</h3><p>Public, following and creator feeds use the existing backend feed schema.</p></article>
+        <article><h3>Community</h3><p>Likes, comments, follows and reports use authenticated, server-authorized RPCs.</p></article>
+        <article><h3>Messenger & Live</h3><p>Database and provider adapters are reserved for later, reviewed implementation.</p></article>
+      </div>
+    </section>
+
+    <section id="creators" class="banner"><h2>For creators</h2><p>Profiles, original gifts and live tools become active only after reviewed backend configuration.</p></section>
+  </main>
+
+  <footer><span>© <span id="year"></span> Digital Motion</span><span>Public portal · Phase 1</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

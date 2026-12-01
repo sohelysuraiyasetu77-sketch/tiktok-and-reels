@@ -1,0 +1,16 @@
+{
+  "brandName": "Digital Motion",
+  "publicPortal": "public",
+  "adminPortal": "admin",
+  "superAdminPortal": "super-admin",
+  "backendProvider": "supabase",
+  "databaseArchitecture": "shared",
+  "authArchitecture": "shared",
+  "rbacEnabled": true,
+  "mandatoryAdmin2FA": true,
+  "mandatorySuperAdmin2FA": true,
+  "rowLevelSecurity": true,
+  "productionDeployment": false,
+  "realMoneyTransactions": false,
+  "databaseMigrationsApplied": false
+}

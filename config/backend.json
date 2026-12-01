@@ -1,0 +1,24 @@
+{
+  "provider": "supabase",
+  "sharedBackend": true,
+  "sharedDatabase": true,
+  "sharedAuth": true,
+  "environmentVariables": {
+    "SUPABASE_URL": "required-at-deployment-time",
+    "SUPABASE_ANON_KEY": "required-at-deployment-time",
+    "SUPABASE_SERVICE_ROLE_KEY": "server-only-never-in-browser"
+  },
+  "browserPolicy": {
+    "anonKeyOnly": true,
+    "serviceRoleKeyAllowedInBrowser": false,
+    "directFinancialWrites": false,
+    "directRoleWrites": false
+  },
+  "enabledWhenConfigured": [
+    "public-auth",
+    "public-profile",
+    "public-social-rpcs",
+    "admin-moderation-rpcs",
+    "super-admin-role-rpcs"
+  ]
+}
