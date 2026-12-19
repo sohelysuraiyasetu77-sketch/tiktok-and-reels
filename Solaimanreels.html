@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2a55'/%3E%3Cpath d='M20 16v32l28-16z' fill='white'/%3E%3C/svg%3E" />
   <title>Solaimanreels — Short Video & Reels</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -25,6 +26,19 @@
     .nav-btn { background: none; border: none; color: #a1a1aa; font-size: 13px; font-weight: 600; cursor: pointer; }
     .nav-btn.active { color: #ff2a55; }
     .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #27272a; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; display: none; z-index: 30; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 40; display: none; align-items: flex-end; background: rgba(0, 0, 0, 0.72); }
+    .modal-backdrop.open { display: flex; }
+    .login-panel { width: 100%; max-width: 480px; margin: 0 auto; background: #18181b; border: 1px solid #27272a; border-radius: 18px 18px 0 0; padding: 22px 16px 28px; }
+    .login-panel h2 { margin-bottom: 14px; font-size: 20px; }
+    .login-panel label { display: block; margin: 10px 0 6px; color: #d4d4d8; font-size: 13px; }
+    .login-panel input { width: 100%; height: 44px; border: 1px solid #3f3f46; border-radius: 10px; background: #09090b; color: #fff; padding: 0 12px; }
+    .login-actions { display: flex; gap: 8px; margin-top: 16px; }
+    .login-actions button { flex: 1; height: 44px; border: 0; border-radius: 10px; font-weight: 700; cursor: pointer; }
+    .login-submit { background: #ff2a55; color: #fff; }
+    .login-cancel { background: #27272a; color: #fff; }
+    .profile-view { display: none; position: absolute; inset: 58px 0 58px; z-index: 20; background: #09090b; align-items: center; justify-content: center; flex-direction: column; gap: 14px; text-align: center; padding: 24px; }
+    .profile-view.open { display: flex; }
+    .profile-view button { border: 0; border-radius: 999px; background: #ff2a55; color: #fff; padding: 12px 20px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -68,6 +82,24 @@
       </div>
     </section>
   </main>
+  <section class="profile-view" id="profileView" aria-label="প্রোফাইল">
+    <h2 id="profileTitle">আপনি লগইন করেননি</h2>
+    <p id="profileInfo">লগইন করলে প্রোফাইল তথ্য দেখা যাবে।</p>
+    <button id="profileButton" type="button" onclick="openLogin()">লগইন করুন</button>
+  </section>
+  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <form class="login-panel" id="loginForm">
+      <h2 id="loginTitle">লগইন</h2>
+      <label for="loginEmail">ইমেইল বা ফোন</label>
+      <input id="loginEmail" name="email" type="text" autocomplete="username" required />
+      <label for="loginPassword">পাসওয়ার্ড</label>
+      <input id="loginPassword" name="password" type="password" autocomplete="current-password" minlength="4" required />
+      <div class="login-actions">
+        <button class="login-cancel" type="button" onclick="closeLogin()">বাতিল</button>
+        <button class="login-submit" type="submit">লগইন</button>
+      </div>
+    </form>
+  </div>
   <nav class="bottom-nav">
     <button class="nav-btn active" onclick="setTab(this, 'হোম ফিড')">হোম</button>
     <button class="nav-btn" onclick="setTab(this, 'ট্রেন্ডিং')">এক্সপ্লোর</button>
@@ -93,8 +125,45 @@
     function setTab(btn, label) {
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      document.getElementById('profileView').classList.toggle('open', label === 'প্রোফাইল');
       showToast(label);
     }
+    function openLogin() {
+      document.getElementById('loginModal').classList.add('open');
+      document.getElementById('loginEmail').focus();
+    }
+    function closeLogin() {
+      document.getElementById('loginModal').classList.remove('open');
+    }
+    function refreshProfile() {
+      const account = localStorage.getItem('solaimanreels_account');
+      if (!account) return;
+      document.getElementById('profileTitle').textContent = 'লগইন করা হয়েছে';
+      document.getElementById('profileInfo').textContent = account;
+      document.getElementById('profileButton').textContent = 'লগআউট';
+      document.getElementById('profileButton').onclick = logout;
+    }
+    function logout() {
+      localStorage.removeItem('solaimanreels_account');
+      document.getElementById('profileTitle').textContent = 'আপনি লগইন করেননি';
+      document.getElementById('profileInfo').textContent = 'লগইন করলে প্রোফাইল তথ্য দেখা যাবে।';
+      document.getElementById('profileButton').textContent = 'লগইন করুন';
+      document.getElementById('profileButton').onclick = openLogin;
+      showToast('লগআউট হয়েছে');
+    }
+    document.getElementById('loginModal').addEventListener('click', function (event) {
+      if (event.target === this) closeLogin();
+    });
+    document.getElementById('loginForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const account = document.getElementById('loginEmail').value.trim();
+      if (!account) return;
+      localStorage.setItem('solaimanreels_account', account);
+      closeLogin();
+      refreshProfile();
+      showToast('লগইন সফল হয়েছে');
+    });
+    refreshProfile();
   </script>
 </body>
 </html>
