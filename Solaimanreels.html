@@ -1,169 +1,550 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2a55'/%3E%3Cpath d='M20 16v32l28-16z' fill='white'/%3E%3C/svg%3E" />
-  <title>Solaimanreels — Short Video & Reels</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101014" />
+  <meta name="description" content="Digital Motion BD — short videos, creators and community." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>Digital Motion BD — Short videos & creators</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: #09090b; color: #ffffff; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: rgba(15, 15, 20, 0.9); border-bottom: 1px solid #222; z-index: 10; }
-    .brand { font-size: 18px; font-weight: 800; color: #ff2a55; }
-    .badge { font-size: 12px; background: #1f2937; padding: 4px 10px; border-radius: 999px; color: #e5e7eb; }
-    .feed { flex: 1; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; }
-    .feed::-webkit-scrollbar { display: none; }
-    .reel { position: relative; width: 100%; height: 100%; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px 16px 84px 16px; background: linear-gradient(160deg, #1e1b4b 0%, #09090b 65%, #3b0764 100%); }
-    .reel:nth-child(2) { background: linear-gradient(160deg, #064e3b 0%, #09090b 65%, #111827 100%); }
-    .reel:nth-child(3) { background: linear-gradient(160deg, #7c2d12 0%, #09090b 65%, #18181b 100%); }
-    .tag { display: inline-block; width: fit-content; background: rgba(255, 42, 85, 0.2); border: 1px solid #ff2a55; color: #ff758f; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
-    .title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
-    .desc { font-size: 14px; color: #d4d4d8; max-width: 82%; line-height: 1.45; margin-bottom: 14px; }
-    .actions { position: absolute; right: 14px; bottom: 96px; display: flex; flex-direction: column; gap: 14px; align-items: center; }
-    .act-btn { width: 46px; height: 46px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 18px; cursor: pointer; }
-    .act-count { font-size: 12px; color: #e4e4e7; margin-top: -8px; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 58px; background: #111115; border-top: 1px solid #222; display: flex; justify-content: space-around; align-items: center; }
-    .nav-btn { background: none; border: none; color: #a1a1aa; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .nav-btn.active { color: #ff2a55; }
-    .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #27272a; color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 13px; display: none; z-index: 30; }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 40; display: none; align-items: flex-end; background: rgba(0, 0, 0, 0.72); }
+    :root {
+      color-scheme: dark;
+      --bg: #101014;
+      --surface: #19191f;
+      --surface-raised: #222229;
+      --border: #303039;
+      --text: #f7f7fa;
+      --muted: #a4a4b0;
+      --accent: #ff3158;
+      --accent-soft: #ff31582b;
+      --shadow: 0 16px 48px #0005;
+    }
+    :root.light {
+      color-scheme: light;
+      --bg: #f5f5f8;
+      --surface: #fff;
+      --surface-raised: #f0f0f4;
+      --border: #dedee6;
+      --text: #19191f;
+      --muted: #646472;
+      --accent: #d91e45;
+      --accent-soft: #d91e4517;
+      --shadow: 0 16px 48px #1b153016;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background .2s, color .2s;
+    }
+    button, input, textarea, select { font: inherit; }
+    button { color: inherit; }
+    .app { display: flex; flex-direction: column; height: 100%; }
+    .topbar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      padding: 10px max(16px, env(safe-area-inset-left));
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 850; letter-spacing: -.3px; }
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #ff466b, #b80d52);
+      color: white;
+      font-size: 18px;
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-button, .install-button {
+      min-width: 40px;
+      min-height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-raised);
+      cursor: pointer;
+    }
+    .install-button { padding: 0 12px; color: var(--text); font-size: 13px; font-weight: 700; }
+    .content { position: relative; flex: 1; min-height: 0; }
+    .feed, .panel-screen { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+    .feed { scroll-snap-type: y mandatory; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+    .reel {
+      position: relative;
+      display: flex;
+      min-height: 100%;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px 80px 48px max(22px, calc((100% - 720px) / 2));
+      overflow: hidden;
+      isolation: isolate;
+      scroll-snap-align: start;
+      background: radial-gradient(ellipse at 75% 22%, #6d28d966, transparent 34%), linear-gradient(150deg, #24204a, #101014 65%, #30102f);
+    }
+    .reel:nth-child(2) { background: radial-gradient(ellipse at 76% 18%, #0c9d6c44, transparent 35%), linear-gradient(150deg, #123f39, #101014 65%, #101a2e); }
+    .reel:nth-child(3) { background: radial-gradient(ellipse at 72% 20%, #ed8b2f55, transparent 36%), linear-gradient(150deg, #65341d, #101014 65%, #191925); }
+    .reel::after { position: absolute; z-index: -1; top: 16%; right: 12%; width: min(45vw, 360px); aspect-ratio: 1; border: 1px solid #ffffff0d; border-radius: 50%; box-shadow: 0 0 0 34px #ffffff08, 0 0 0 68px #ffffff05; content: ""; }
+    .reel-content { width: min(100%, 660px); }
+    .tag { display: inline-flex; margin-bottom: 12px; padding: 5px 11px; border: 1px solid #ff6684aa; border-radius: 999px; background: var(--accent-soft); color: #ff9aaf; font-size: 12px; font-weight: 750; }
+    .reel h1, .reel h2 { margin: 0 0 8px; font-size: clamp(24px, 5vw, 38px); line-height: 1.18; letter-spacing: -.6px; }
+    .desc { max-width: 520px; margin: 0 0 20px; color: #e2e0e8; font-size: 15px; line-height: 1.65; }
+    .creator { display: flex; align-items: center; gap: 9px; color: #e5e2ea; font-size: 13px; }
+    .creator-avatar, .avatar { display: grid; flex: 0 0 auto; place-items: center; border-radius: 50%; background: linear-gradient(145deg, #fb7185, #7c3aed); color: white; font-weight: 800; }
+    .creator-avatar { width: 32px; height: 32px; }
+    .actions { position: absolute; right: max(16px, calc((100% - 840px) / 2)); bottom: 38px; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .act-btn { width: 48px; height: 48px; border: 1px solid #ffffff26; border-radius: 50%; background: #ffffff1c; font-size: 20px; cursor: pointer; backdrop-filter: blur(8px); }
+    .act-btn.liked { background: var(--accent); }
+    .act-count { margin-bottom: 8px; color: #fff; font-size: 12px; font-weight: 650; }
+    .panel-screen { display: none; padding: 24px 18px 34px; }
+    .panel-screen.active { display: block; }
+    .panel-wrap { width: min(100%, 720px); margin: 0 auto; }
+    .page-title { margin: 4px 0 18px; font-size: 25px; letter-spacing: -.4px; }
+    .card { margin-bottom: 14px; padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+    .profile-card { display: flex; align-items: center; gap: 16px; }
+    .avatar { width: 68px; height: 68px; font-size: 24px; }
+    .profile-copy { min-width: 0; flex: 1; }
+    .profile-copy h2 { margin: 0 0 4px; font-size: 20px; }
+    .profile-copy p { margin: 0; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+    .primary, .secondary, .danger {
+      min-height: 42px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 12px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    .primary { background: var(--accent); color: #fff; }
+    .secondary { border: 1px solid var(--border); background: var(--surface-raised); }
+    .danger { border: 1px solid #ef444466; background: #ef444414; color: #ff7b82; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--border); }
+    .setting-row:last-child { border-bottom: 0; }
+    .setting-copy { min-width: 0; }
+    .setting-copy strong { display: block; margin-bottom: 4px; font-size: 15px; }
+    .setting-copy span, .note { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    select, .field input, .field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      outline-color: var(--accent);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .setting-row select { width: min(46%, 190px); }
+    .switch { position: relative; width: 48px; height: 28px; flex: 0 0 auto; }
+    .switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .switch span { position: absolute; inset: 0; border-radius: 999px; background: var(--border); cursor: pointer; transition: background .15s; }
+    .switch span::after { position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: white; content: ""; transition: transform .15s; }
+    .switch input:checked + span { background: var(--accent); }
+    .switch input:checked + span::after { transform: translateX(20px); }
+    .switch input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 3px; }
+    .bottom-nav {
+      z-index: 3;
+      display: flex;
+      justify-content: space-around;
+      min-height: calc(64px + env(safe-area-inset-bottom));
+      padding: 6px 6px env(safe-area-inset-bottom);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .nav-btn { display: flex; min-width: 54px; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 650; cursor: pointer; }
+    .nav-icon { font-size: 19px; line-height: 1; }
+    .nav-btn.active { color: var(--accent); }
+    .toast { position: fixed; z-index: 10; top: 76px; left: 50%; width: max-content; max-width: calc(100% - 32px); padding: 10px 15px; transform: translateX(-50%); border: 1px solid var(--border); border-radius: 999px; background: var(--surface-raised); box-shadow: var(--shadow); font-size: 13px; text-align: center; }
+    .toast[hidden] { display: none; }
+    .modal-backdrop { position: fixed; z-index: 8; inset: 0; display: none; align-items: flex-end; justify-content: center; background: #000a; }
     .modal-backdrop.open { display: flex; }
-    .login-panel { width: 100%; max-width: 480px; margin: 0 auto; background: #18181b; border: 1px solid #27272a; border-radius: 18px 18px 0 0; padding: 22px 16px 28px; }
-    .login-panel h2 { margin-bottom: 14px; font-size: 20px; }
-    .login-panel label { display: block; margin: 10px 0 6px; color: #d4d4d8; font-size: 13px; }
-    .login-panel input { width: 100%; height: 44px; border: 1px solid #3f3f46; border-radius: 10px; background: #09090b; color: #fff; padding: 0 12px; }
-    .login-actions { display: flex; gap: 8px; margin-top: 16px; }
-    .login-actions button { flex: 1; height: 44px; border: 0; border-radius: 10px; font-weight: 700; cursor: pointer; }
-    .login-submit { background: #ff2a55; color: #fff; }
-    .login-cancel { background: #27272a; color: #fff; }
-    .profile-view { display: none; position: absolute; inset: 58px 0 58px; z-index: 20; background: #09090b; align-items: center; justify-content: center; flex-direction: column; gap: 14px; text-align: center; padding: 24px; }
-    .profile-view.open { display: flex; }
-    .profile-view button { border: 0; border-radius: 999px; background: #ff2a55; color: #fff; padding: 12px 20px; font-weight: 700; cursor: pointer; }
+    .modal { width: min(100%, 520px); padding: 22px 18px max(24px, env(safe-area-inset-bottom)); border: 1px solid var(--border); border-radius: 20px 20px 0 0; background: var(--surface); }
+    .modal h2 { margin: 0 0 18px; }
+    .field { display: block; margin: 13px 0; }
+    .field span { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
+    .field textarea { min-height: 92px; resize: vertical; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+    .modal-actions button { flex: 1; }
+    .empty-note { color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .reduced-motion *, .reduced-motion *::before, .reduced-motion *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    @media (min-width: 760px) {
+      .topbar { padding-right: max(24px, calc((100% - 1000px) / 2)); padding-left: max(24px, calc((100% - 1000px) / 2)); }
+      .bottom-nav { justify-content: center; gap: clamp(24px, 7vw, 90px); }
+      .panel-screen { padding-top: 38px; }
+    }
+    @media (max-width: 520px) {
+      .topbar { min-height: 58px; }
+      .brand { font-size: 15px; }
+      .brand-mark { width: 32px; height: 32px; }
+      .reel { padding: 22px 70px 34px 22px; }
+      .actions { right: 12px; bottom: 30px; }
+      .act-btn { width: 44px; height: 44px; }
+      .profile-card { align-items: flex-start; flex-wrap: wrap; }
+      .profile-card .primary { margin-left: 84px; }
+      .setting-row { align-items: flex-start; }
+      .setting-row select { width: 44%; min-width: 118px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="brand">Solaimanreels</div>
-    <div class="badge">Web + App Ready</div>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="Digital Motion BD home" style="color:inherit;text-decoration:none">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span>Digital Motion BD</span>
+      </a>
+      <div class="top-actions">
+        <button class="install-button" id="installButton" type="button" hidden data-i18n="install">অ্যাপ ইনস্টল</button>
+        <button class="icon-button" id="settingsShortcut" type="button" aria-label="সেটিংস" title="সেটিংস">⚙️</button>
+      </div>
+    </header>
+    <main class="content">
+      <div class="feed" id="feed" aria-label="ভিডিও ফিড">
+        <article class="reel">
+          <div class="reel-content">
+            <span class="tag">#Trending</span>
+            <h1 data-i18n="feedTitle">আপনার নতুন শর্ট ভিডিও ফিড</h1>
+            <p class="desc" data-i18n="feedDescription">ছোট ভিডিও, নতুন আইডিয়া আর ক্রিয়েটরদের গল্প—এক জায়গায় আবিষ্কার করুন।</p>
+            <div class="creator"><span class="creator-avatar">DM</span><span data-i18n="demoCreator">ডিজিটাল মোশন • নমুনা পোস্ট</span></div>
+          </div>
+          <div class="actions">
+            <button class="act-btn" type="button" aria-label="লাইক" data-like="120">♡</button><span class="act-count">120</span>
+            <button class="act-btn share-button" type="button" aria-label="শেয়ার">↗</button>
+          </div>
+        </article>
+        <article class="reel">
+          <div class="reel-content">
+            <span class="tag">#Creators</span>
+            <h2 data-i18n="creatorTitle">ক্রিয়েটরদের জন্য তৈরি</h2>
+            <p class="desc" data-i18n="creatorDescription">আপনার সৃজনশীলতা ভাগ করুন এবং বিশ্বজুড়ে দর্শকদের সঙ্গে যুক্ত হন।</p>
+            <div class="creator"><span class="creator-avatar">BD</span><span data-i18n="demoCreator">ডিজিটাল মোশন • নমুনা পোস্ট</span></div>
+          </div>
+          <div class="actions">
+            <button class="act-btn" type="button" aria-label="লাইক" data-like="245">♡</button><span class="act-count">245</span>
+            <button class="act-btn share-button" type="button" aria-label="শেয়ার">↗</button>
+          </div>
+        </article>
+        <article class="reel">
+          <div class="reel-content">
+            <span class="tag">#MobileReady</span>
+            <h2 data-i18n="mobileTitle">মোবাইলে ইনস্টল করুন</h2>
+            <p class="desc" data-i18n="mobileDescription">এই ওয়েব অ্যাপটি Android-এ হোম স্ক্রিনে যোগ করে ব্যবহার করুন।</p>
+            <div class="creator"><span class="creator-avatar">DM</span><span data-i18n="demoCreator">ডিজিটাল মোশন • নমুনা পোস্ট</span></div>
+          </div>
+          <div class="actions">
+            <button class="act-btn" type="button" aria-label="লাইক" data-like="390">♡</button><span class="act-count">390</span>
+            <button class="act-btn share-button" type="button" aria-label="শেয়ার">↗</button>
+          </div>
+        </article>
+      </div>
+      <section class="panel-screen" id="profileScreen" aria-labelledby="profileHeading">
+        <div class="panel-wrap">
+          <h1 class="page-title" id="profileHeading" data-i18n="profile">প্রোফাইল</h1>
+          <div class="card profile-card">
+            <div class="avatar" id="profileAvatar" aria-hidden="true">D</div>
+            <div class="profile-copy">
+              <h2 id="profileName">Digital Motion BD</h2>
+              <p id="profileBio" data-i18n="profilePrompt">আপনার প্রোফাইল পরিচিতি যোগ করুন।</p>
+            </div>
+            <button class="primary" id="editProfile" type="button" data-i18n="editProfile">প্রোফাইল সম্পাদনা</button>
+          </div>
+          <div class="card">
+            <h2 data-i18n="yourProfile">আপনার পরিচিতি</h2>
+            <p class="note" data-i18n="localProfileNote">প্রোফাইলটি শুধু এই ব্রাউজার/ডিভাইসে সংরক্ষিত। এটি অনলাইন অ্যাকাউন্ট নয়।</p>
+          </div>
+          <button class="secondary" type="button" data-open-settings data-i18n="openSettings">সেটিংস খুলুন</button>
+        </div>
+      </section>
+      <section class="panel-screen" id="settingsScreen" aria-labelledby="settingsHeading">
+        <div class="panel-wrap">
+          <h1 class="page-title" id="settingsHeading" data-i18n="settings">সেটিংস</h1>
+          <div class="card">
+            <div class="setting-row">
+              <div class="setting-copy"><strong data-i18n="language">ভাষা</strong><span data-i18n="languageHint">অ্যাপের প্রদর্শনের ভাষা নির্বাচন করুন।</span></div>
+              <select id="languageSetting" aria-label="ভাষা"><option value="bn">বাংলা</option><option value="en">English</option></select>
+            </div>
+            <div class="setting-row">
+              <div class="setting-copy"><strong data-i18n="appearance">থিম</strong><span data-i18n="appearanceHint">আপনার পছন্দের রঙের থিম বেছে নিন।</span></div>
+              <select id="themeSetting" aria-label="থিম"><option value="dark" data-i18n="darkTheme">ডার্ক</option><option value="light" data-i18n="lightTheme">লাইট</option></select>
+            </div>
+            <div class="setting-row">
+              <div class="setting-copy"><strong data-i18n="reduceMotion">অ্যানিমেশন কমান</strong><span data-i18n="reduceMotionHint">কম নড়াচড়া পছন্দ করলে চালু করুন।</span></div>
+              <label class="switch"><input id="motionSetting" type="checkbox" /><span></span></label>
+            </div>
+          </div>
+          <div class="card">
+            <h2 data-i18n="privacy">গোপনীয়তা ও ডেটা</h2>
+            <p class="note" data-i18n="privacyNote">এই ডেমোতে প্রোফাইল ও পছন্দ আপনার ডিভাইসের ব্রাউজার স্টোরেজে থাকে। কোনো সার্ভার, লগইন বা ক্লাউড ব্যাকআপ যুক্ত নেই।</p>
+            <button class="danger" id="clearData" type="button" style="margin-top:14px" data-i18n="clearData">এই ডিভাইসের ডেটা মুছুন</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="প্রধান নেভিগেশন">
+      <button class="nav-btn active" type="button" data-tab="home"><span class="nav-icon">⌂</span><span data-i18n="home">হোম</span></button>
+      <button class="nav-btn" type="button" data-tab="explore"><span class="nav-icon">⌕</span><span data-i18n="explore">এক্সপ্লোর</span></button>
+      <button class="nav-btn" type="button" data-tab="create"><span class="nav-icon">＋</span><span data-i18n="create">তৈরি</span></button>
+      <button class="nav-btn" type="button" data-tab="profile"><span class="nav-icon">◉</span><span data-i18n="profile">প্রোফাইল</span></button>
+      <button class="nav-btn" type="button" data-tab="settings"><span class="nav-icon">⚙</span><span data-i18n="settings">সেটিংস</span></button>
+    </nav>
   </div>
-  <div class="toast" id="toast"></div>
-  <main class="feed" id="feed">
-    <section class="reel">
-      <span class="tag">#Trending</span>
-      <h2 class="title">নতুন শর্ট রিলস ফিড</h2>
-      <p class="desc">উপরে নিচে সোয়াইপ করে দ্রুত শর্ট ভিডিও দেখুন, লাইক দিন এবং শেয়ার করুন।</p>
-      <div class="actions">
-        <button class="act-btn" onclick="likeReel(this, 120)">❤️</button>
-        <span class="act-count">120</span>
-        <button class="act-btn" onclick="showToast('কমেন্ট সেকশন শীঘ্রই যুক্ত হচ্ছে')">💬</button>
-        <button class="act-btn" onclick="showToast('লিংক কপি হয়েছে!')">↗️</button>
-      </div>
-    </section>
-    <section class="reel">
-      <span class="tag">#Creators</span>
-      <h2 class="title">ক্রিয়েটর স্পেশাল এডিট</h2>
-      <p class="desc">নিজের অরিজিনাল ক্লিপ ও ভয়েসওভার দিয়ে সহজেই রিলস তৈরি ও প্রকাশ করুন।</p>
-      <div class="actions">
-        <button class="act-btn" onclick="likeReel(this, 245)">❤️</button>
-        <span class="act-count">245</span>
-        <button class="act-btn" onclick="showToast('কমেন্ট সেকশন শীঘ্রই যুক্ত হচ্ছে')">💬</button>
-        <button class="act-btn" onclick="showToast('লিংক কপি হয়েছে!')">↗️</button>
-      </div>
-    </section>
-    <section class="reel">
-      <span class="tag">#App</span>
-      <h2 class="title">অ্যান্ড্রয়েড অ্যাপ ভার্সন</h2>
-      <p class="desc">এই ওয়েব পেজটি লাইভ করার পর APK হিসেবে ফোনে ইনস্টল করা যাবে।</p>
-      <div class="actions">
-        <button class="act-btn" onclick="likeReel(this, 390)">❤️</button>
-        <span class="act-count">390</span>
-        <button class="act-btn" onclick="showToast('কমেন্ট সেকশন শীঘ্রই যুক্ত হচ্ছে')">💬</button>
-        <button class="act-btn" onclick="showToast('লিংক কপি হয়েছে!')">↗️</button>
-      </div>
-    </section>
-  </main>
-  <section class="profile-view" id="profileView" aria-label="প্রোফাইল">
-    <h2 id="profileTitle">আপনি লগইন করেননি</h2>
-    <p id="profileInfo">লগইন করলে প্রোফাইল তথ্য দেখা যাবে।</p>
-    <button id="profileButton" type="button" onclick="openLogin()">লগইন করুন</button>
-  </section>
-  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-    <form class="login-panel" id="loginForm">
-      <h2 id="loginTitle">লগইন</h2>
-      <label for="loginEmail">ইমেইল বা ফোন</label>
-      <input id="loginEmail" name="email" type="text" autocomplete="username" required />
-      <label for="loginPassword">পাসওয়ার্ড</label>
-      <input id="loginPassword" name="password" type="password" autocomplete="current-password" minlength="4" required />
-      <div class="login-actions">
-        <button class="login-cancel" type="button" onclick="closeLogin()">বাতিল</button>
-        <button class="login-submit" type="submit">লগইন</button>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="modal-backdrop" id="profileModal">
+    <form class="modal" id="profileForm" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+      <h2 id="profileModalTitle" data-i18n="editProfile">প্রোফাইল সম্পাদনা</h2>
+      <label class="field"><span data-i18n="displayName">নাম</span><input id="nameInput" name="name" maxlength="50" required /></label>
+      <label class="field"><span data-i18n="bio">পরিচিতি</span><textarea id="bioInput" name="bio" maxlength="160"></textarea></label>
+      <div class="modal-actions">
+        <button class="secondary" id="cancelProfile" type="button" data-i18n="cancel">বাতিল</button>
+        <button class="primary" type="submit" data-i18n="save">সংরক্ষণ</button>
       </div>
     </form>
   </div>
-  <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="setTab(this, 'হোম ফিড')">হোম</button>
-    <button class="nav-btn" onclick="setTab(this, 'ট্রেন্ডিং')">এক্সপ্লোর</button>
-    <button class="nav-btn" onclick="setTab(this, 'আপলোড অপশন শীঘ্রই আসছে')">+ তৈরি</button>
-    <button class="nav-btn" onclick="setTab(this, 'প্রোফাইল')">প্রোফাইল</button>
-  </nav>
   <script>
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => { t.style.display = 'none'; }, 1800);
+    const translations = {
+      bn: {
+        install: "অ্যাপ ইনস্টল", feedTitle: "আপনার নতুন শর্ট ভিডিও ফিড", feedDescription: "ছোট ভিডিও, নতুন আইডিয়া আর ক্রিয়েটরদের গল্প—এক জায়গায় আবিষ্কার করুন।",
+        demoCreator: "ডিজিটাল মোশন • নমুনা পোস্ট", creatorTitle: "ক্রিয়েটরদের জন্য তৈরি", creatorDescription: "আপনার সৃজনশীলতা ভাগ করুন এবং বিশ্বজুড়ে দর্শকদের সঙ্গে যুক্ত হন।",
+        mobileTitle: "মোবাইলে ইনস্টল করুন", mobileDescription: "এই ওয়েব অ্যাপটি Android-এ হোম স্ক্রিনে যোগ করে ব্যবহার করুন।",
+        profile: "প্রোফাইল", settings: "সেটিংস", profilePrompt: "আপনার প্রোফাইল পরিচিতি যোগ করুন।", editProfile: "প্রোফাইল সম্পাদনা",
+        yourProfile: "আপনার পরিচিতি", localProfileNote: "প্রোফাইলটি শুধু এই ব্রাউজার/ডিভাইসে সংরক্ষিত। এটি অনলাইন অ্যাকাউন্ট নয়।", openSettings: "সেটিংস খুলুন",
+        language: "ভাষা", languageHint: "অ্যাপের প্রদর্শনের ভাষা নির্বাচন করুন।", appearance: "থিম", appearanceHint: "আপনার পছন্দের রঙের থিম বেছে নিন।",
+        darkTheme: "ডার্ক", lightTheme: "লাইট", reduceMotion: "অ্যানিমেশন কমান", reduceMotionHint: "কম নড়াচড়া পছন্দ করলে চালু করুন।",
+        privacy: "গোপনীয়তা ও ডেটা", privacyNote: "এই ডেমোতে প্রোফাইল ও পছন্দ আপনার ডিভাইসের ব্রাউজার স্টোরেজে থাকে। কোনো সার্ভার, লগইন বা ক্লাউড ব্যাকআপ যুক্ত নেই।",
+        clearData: "এই ডিভাইসের ডেটা মুছুন", home: "হোম", explore: "এক্সপ্লোর", create: "তৈরি",
+        displayName: "নাম", bio: "পরিচিতি", cancel: "বাতিল", save: "সংরক্ষণ",
+        profileSaved: "প্রোফাইল সংরক্ষিত", settingsSaved: "সেটিংস সংরক্ষিত", dataCleared: "এই ডিভাইসের অ্যাপ ডেটা মুছে ফেলা হয়েছে",
+        storageError: "এই ডিভাইসে পরিবর্তন সংরক্ষণ করা যায়নি", confirmClearData: "এই ডিভাইস থেকে প্রোফাইল ও অ্যাপের সেটিংস মুছে ফেলবেন?",
+        createSoon: "ভিডিও প্রকাশের সুবিধা এখনো যুক্ত হয়নি", exploreSoon: "আরও ভিডিও শিগগিরই যোগ হবে", likeAdded: "লাইক দেওয়া হয়েছে", likeRemoved: "লাইক সরানো হয়েছে",
+        shared: "শেয়ার মেনু খোলা হয়েছে", copied: "লিংক কপি হয়েছে", copyFailed: "লিংক কপি করা যায়নি"
+      },
+      en: {
+        install: "Install app", feedTitle: "Your new short-video feed", feedDescription: "Discover short videos, fresh ideas and creator stories—all in one place.",
+        demoCreator: "Digital Motion • Sample post", creatorTitle: "Made for creators", creatorDescription: "Share your creativity and connect with audiences around the world.",
+        mobileTitle: "Install on your phone", mobileDescription: "Add this web app to your Android home screen and use it like an app.",
+        profile: "Profile", settings: "Settings", profilePrompt: "Add a short introduction to your profile.", editProfile: "Edit profile",
+        yourProfile: "About you", localProfileNote: "Your profile is stored only in this browser/device. It is not an online account.", openSettings: "Open settings",
+        language: "Language", languageHint: "Choose the language used in the app.", appearance: "Theme", appearanceHint: "Choose your preferred color theme.",
+        darkTheme: "Dark", lightTheme: "Light", reduceMotion: "Reduce motion", reduceMotionHint: "Turn on if you prefer less movement.",
+        privacy: "Privacy & data", privacyNote: "In this demo, your profile and preferences stay in your device's browser storage. There is no server, sign-in or cloud backup.",
+        clearData: "Clear data on this device", home: "Home", explore: "Explore", create: "Create",
+        displayName: "Name", bio: "Bio", cancel: "Cancel", save: "Save",
+        profileSaved: "Profile saved", settingsSaved: "Settings saved", dataCleared: "App data on this device has been cleared",
+        storageError: "Could not save changes on this device", confirmClearData: "Remove the profile and app preferences from this device?",
+        createSoon: "Video publishing is not available yet", exploreSoon: "More videos are coming soon", likeAdded: "Liked", likeRemoved: "Like removed",
+        shared: "Share menu opened", copied: "Link copied", copyFailed: "Could not copy link"
+      }
+    };
+    const profileKey = "digitalmotion_profile";
+    const settingsKey = "digitalmotion_settings";
+    const defaults = { language: "bn", theme: "dark", reduceMotion: false };
+    let settings = { ...defaults };
+    let profile = { name: "", bio: "" };
+    let installPrompt = null;
+    let toastTimer;
+    const $ = (id) => document.getElementById(id);
+    const text = (key) => translations[settings.language][key] || key;
+
+    function showToast(key) {
+      const toast = $("toast");
+      toast.textContent = text(key);
+      toast.hidden = false;
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => { toast.hidden = true; }, 2200);
     }
-    function likeReel(btn, base) {
-      const countEl = btn.nextElementSibling;
-      const liked = btn.dataset.liked === '1';
-      btn.dataset.liked = liked ? '0' : '1';
-      btn.style.background = liked ? 'rgba(255,255,255,0.14)' : '#ff2a55';
-      countEl.textContent = liked ? base : base + 1;
-      showToast(liked ? 'লাইক সরানো হয়েছে' : 'লাইক দেওয়া হয়েছে!');
+
+    function applySettings() {
+      document.documentElement.lang = settings.language;
+      document.documentElement.classList.toggle("light", settings.theme === "light");
+      document.documentElement.classList.toggle("reduced-motion", settings.reduceMotion);
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (translations[settings.language][key]) element.textContent = text(key);
+      });
+      $("languageSetting").value = settings.language;
+      $("themeSetting").value = settings.theme;
+      $("motionSetting").checked = settings.reduceMotion;
+      $("settingsShortcut").setAttribute("aria-label", text("settings"));
+      $("settingsShortcut").title = text("settings");
+      $("feed").setAttribute("aria-label", text("home"));
+      document.querySelector(".bottom-nav").setAttribute("aria-label", settings.language === "bn" ? "প্রধান নেভিগেশন" : "Main navigation");
+      document.querySelectorAll(".act-btn[data-like]").forEach((button) => {
+        button.setAttribute("aria-label", settings.language === "bn" ? "লাইক" : "Like");
+      });
+      document.querySelectorAll(".share-button").forEach((button) => {
+        button.setAttribute("aria-label", settings.language === "bn" ? "শেয়ার" : "Share");
+      });
+      document.querySelector('meta[name="theme-color"]').content = settings.theme === "light" ? "#f5f5f8" : "#101014";
     }
-    function setTab(btn, label) {
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('profileView').classList.toggle('open', label === 'প্রোফাইল');
-      showToast(label);
+
+    function saveSettings(notify = false) {
+      try {
+        localStorage.setItem(settingsKey, JSON.stringify(settings));
+      } catch (error) {
+        console.error("Could not save app preferences on this device.", error);
+        applySettings();
+        showToast("storageError");
+        return false;
+      }
+      applySettings();
+      if (notify) showToast("settingsSaved");
+      return true;
     }
-    function openLogin() {
-      document.getElementById('loginModal').classList.add('open');
-      document.getElementById('loginEmail').focus();
+
+    function renderProfile() {
+      const name = profile.name || "Digital Motion BD";
+      $("profileName").textContent = name;
+      $("profileBio").textContent = profile.bio || text("profilePrompt");
+      $("profileAvatar").textContent = [...name.trim()][0]?.toUpperCase() || "D";
+      $("nameInput").value = profile.name;
+      $("bioInput").value = profile.bio;
     }
-    function closeLogin() {
-      document.getElementById('loginModal').classList.remove('open');
+
+    function setTab(tab) {
+      document.querySelectorAll(".nav-btn").forEach((button) => button.classList.toggle("active", button.dataset.tab === tab));
+      $("feed").hidden = tab !== "home";
+      $("profileScreen").classList.toggle("active", tab === "profile");
+      $("settingsScreen").classList.toggle("active", tab === "settings");
+      if (tab === "create") showToast("createSoon");
+      if (tab === "explore") showToast("exploreSoon");
     }
-    function refreshProfile() {
-      const account = localStorage.getItem('solaimanreels_account');
-      if (!account) return;
-      document.getElementById('profileTitle').textContent = 'লগইন করা হয়েছে';
-      document.getElementById('profileInfo').textContent = account;
-      document.getElementById('profileButton').textContent = 'লগআউট';
-      document.getElementById('profileButton').onclick = logout;
+
+    function loadPreferences() {
+      try {
+        const savedSettings = JSON.parse(localStorage.getItem(settingsKey) || "null");
+        if (savedSettings && typeof savedSettings === "object") {
+          if (["bn", "en"].includes(savedSettings.language)) settings.language = savedSettings.language;
+          if (["dark", "light"].includes(savedSettings.theme)) settings.theme = savedSettings.theme;
+          if (typeof savedSettings.reduceMotion === "boolean") settings.reduceMotion = savedSettings.reduceMotion;
+        }
+        const savedProfile = JSON.parse(localStorage.getItem(profileKey) || "null");
+        if (savedProfile && typeof savedProfile === "object") {
+          profile.name = typeof savedProfile.name === "string" ? savedProfile.name : "";
+          profile.bio = typeof savedProfile.bio === "string" ? savedProfile.bio : "";
+        }
+      } catch (error) {
+        console.error("Could not load saved app preferences.", error);
+        showToast("storageError");
+      }
     }
-    function logout() {
-      localStorage.removeItem('solaimanreels_account');
-      document.getElementById('profileTitle').textContent = 'আপনি লগইন করেননি';
-      document.getElementById('profileInfo').textContent = 'লগইন করলে প্রোফাইল তথ্য দেখা যাবে।';
-      document.getElementById('profileButton').textContent = 'লগইন করুন';
-      document.getElementById('profileButton').onclick = openLogin;
-      showToast('লগআউট হয়েছে');
-    }
-    document.getElementById('loginModal').addEventListener('click', function (event) {
-      if (event.target === this) closeLogin();
+
+    document.querySelectorAll(".nav-btn").forEach((button) => button.addEventListener("click", () => setTab(button.dataset.tab)));
+    $("settingsShortcut").addEventListener("click", () => setTab("settings"));
+    document.querySelector("[data-open-settings]").addEventListener("click", () => setTab("settings"));
+    $("editProfile").addEventListener("click", () => {
+      renderProfile();
+      $("profileModal").classList.add("open");
+      $("nameInput").focus();
     });
-    document.getElementById('loginForm').addEventListener('submit', function (event) {
+    $("cancelProfile").addEventListener("click", () => $("profileModal").classList.remove("open"));
+    $("profileModal").addEventListener("click", (event) => {
+      if (event.target === $("profileModal")) $("profileModal").classList.remove("open");
+    });
+    $("profileForm").addEventListener("submit", (event) => {
       event.preventDefault();
-      const account = document.getElementById('loginEmail').value.trim();
-      if (!account) return;
-      localStorage.setItem('solaimanreels_account', account);
-      closeLogin();
-      refreshProfile();
-      showToast('লগইন সফল হয়েছে');
+      profile = { name: $("nameInput").value.trim(), bio: $("bioInput").value.trim() };
+      try {
+        localStorage.setItem(profileKey, JSON.stringify(profile));
+      } catch (error) {
+        console.error("Could not save the profile on this device.", error);
+        showToast("storageError");
+        return;
+      }
+      renderProfile();
+      $("profileModal").classList.remove("open");
+      showToast("profileSaved");
     });
-    refreshProfile();
+    $("languageSetting").addEventListener("change", (event) => {
+      settings.language = event.target.value;
+      saveSettings(true);
+      renderProfile();
+    });
+    $("themeSetting").addEventListener("change", (event) => {
+      settings.theme = event.target.value;
+      saveSettings(true);
+    });
+    $("motionSetting").addEventListener("change", (event) => {
+      settings.reduceMotion = event.target.checked;
+      saveSettings(true);
+    });
+    $("clearData").addEventListener("click", () => {
+      if (!window.confirm(text("confirmClearData"))) return;
+      try {
+        localStorage.removeItem(profileKey);
+        localStorage.removeItem(settingsKey);
+      } catch (error) {
+        console.error("Could not clear app data from this device.", error);
+        showToast("storageError");
+        return;
+      }
+      profile = { name: "", bio: "" };
+      settings = { ...defaults };
+      saveSettings();
+      renderProfile();
+      showToast("dataCleared");
+    });
+    document.querySelectorAll(".act-btn[data-like]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const liked = button.classList.toggle("liked");
+        button.textContent = liked ? "♥" : "♡";
+        button.nextElementSibling.textContent = String(Number(button.dataset.like) + (liked ? 1 : 0));
+        showToast(liked ? "likeAdded" : "likeRemoved");
+      });
+    });
+    document.querySelectorAll(".share-button").forEach((button) => button.addEventListener("click", async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Digital Motion BD", url: window.location.href });
+          showToast("shared");
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+          console.error("Could not open the share menu.", error);
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("copied");
+      } catch (error) {
+        console.error("Could not copy the app link.", error);
+        showToast("copyFailed");
+      }
+    }));
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      $("installButton").hidden = false;
+    });
+    $("installButton").addEventListener("click", async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      $("installButton").hidden = true;
+    });
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch((error) => {
+        console.error("Could not register the offline app shell.", error);
+      }));
+    }
+
+    loadPreferences();
+    applySettings();
+    renderProfile();
   </script>
 </body>
 </html>
