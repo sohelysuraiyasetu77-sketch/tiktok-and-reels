@@ -116,6 +116,15 @@
     .card { margin-bottom: 14px; padding: 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
     .profile-card { display: flex; align-items: center; gap: 16px; }
     .avatar { width: 68px; height: 68px; font-size: 24px; }
+    .profile-cover { position: relative; height: clamp(120px, 30vw, 220px); margin: -18px -18px 0; overflow: hidden; border-radius: 17px 17px 0 0; background: radial-gradient(ellipse at 70% 20%, #8b5cf699, transparent 42%), linear-gradient(130deg, #432155, #161622 65%, #7a2340); background-position: center; background-size: cover; }
+    .cover-action { position: absolute; right: 12px; bottom: 12px; min-height: 38px; padding: 0 12px; border: 1px solid #ffffff44; border-radius: 11px; background: #111b; color: white; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .profile-card.has-cover { display: block; padding: 18px; }
+    .profile-identity { display: flex; align-items: center; gap: 14px; padding-top: 16px; }
+    .avatar-wrap { position: relative; flex: 0 0 auto; }
+    .avatar { overflow: hidden; background-position: center; background-size: cover; }
+    .avatar-action { position: absolute; right: -4px; bottom: -3px; width: 28px; height: 28px; border: 2px solid var(--surface); border-radius: 50%; background: var(--accent); color: white; cursor: pointer; }
+    .profile-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+    .file-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
     .profile-copy { min-width: 0; flex: 1; }
     .profile-copy h2 { margin: 0 0 4px; font-size: 20px; }
     .profile-copy p { margin: 0; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
@@ -157,19 +166,35 @@
       z-index: 3;
       display: flex;
       justify-content: space-around;
-      min-height: calc(64px + env(safe-area-inset-bottom));
-      padding: 6px 6px env(safe-area-inset-bottom);
+      min-height: calc(70px + env(safe-area-inset-bottom));
+      padding: 5px 4px env(safe-area-inset-bottom);
       border-top: 1px solid var(--border);
       background: var(--surface);
     }
-    .nav-btn { display: flex; min-width: 54px; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 650; cursor: pointer; }
-    .nav-icon { font-size: 19px; line-height: 1; }
+    .nav-btn { display: flex; min-width: 54px; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 650; cursor: pointer; }
+    .nav-icon { display: grid; width: 30px; height: 25px; place-items: center; font-size: 21px; line-height: 1; }
     .nav-btn.active { color: var(--accent); }
+    .nav-btn.create .nav-icon { width: 40px; height: 34px; border-radius: 11px; background: var(--accent); color: #fff; font-size: 28px; box-shadow: 0 4px 16px #ff315844; }
+    .nav-btn.create { color: var(--text); }
     .toast { position: fixed; z-index: 10; top: 76px; left: 50%; width: max-content; max-width: calc(100% - 32px); padding: 10px 15px; transform: translateX(-50%); border: 1px solid var(--border); border-radius: 999px; background: var(--surface-raised); box-shadow: var(--shadow); font-size: 13px; text-align: center; }
     .toast[hidden] { display: none; }
     .modal-backdrop { position: fixed; z-index: 8; inset: 0; display: none; align-items: flex-end; justify-content: center; background: #000a; }
     .modal-backdrop.open { display: flex; }
     .modal { width: min(100%, 520px); padding: 22px 18px max(24px, env(safe-area-inset-bottom)); border: 1px solid var(--border); border-radius: 20px 20px 0 0; background: var(--surface); }
+    .modal-backdrop.center { align-items: center; padding: 16px; }
+    .modal-backdrop.center .modal { border-radius: 20px; }
+    .modal .modal-actions { position: sticky; bottom: 0; padding-top: 10px; background: var(--surface); }
+    .profile-videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .profile-video { overflow: hidden; border: 1px solid var(--border); border-radius: 13px; background: var(--surface-raised); }
+    .profile-video video { display: block; width: 100%; aspect-ratio: 9 / 12; object-fit: cover; background: #000; }
+    .profile-video p { margin: 0; padding: 10px; font-size: 13px; overflow-wrap: anywhere; }
+    .reel.user-reel { padding-top: 18px; }
+    .reel.user-reel video { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #050507; }
+    .reel.user-reel::before { position: absolute; z-index: -1; inset: 45% 0 0; background: linear-gradient(transparent, #000c); content: ""; pointer-events: none; }
+    .reel.user-reel::after { display: none; }
+    .video-preview { display: block; width: 100%; max-height: 40vh; margin-top: 10px; border-radius: 12px; background: #000; }
+    .upload-hint { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .setting-row input[type="range"] { width: min(46%, 190px); accent-color: var(--accent); }
     .modal h2 { margin: 0 0 18px; }
     .field { display: block; margin: 13px 0; }
     .field span { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
@@ -191,9 +216,11 @@
       .actions { right: 12px; bottom: 30px; }
       .act-btn { width: 44px; height: 44px; }
       .profile-card { align-items: flex-start; flex-wrap: wrap; }
-      .profile-card .primary { margin-left: 84px; }
+      .profile-card .primary { margin-left: 0; }
       .setting-row { align-items: flex-start; }
       .setting-row select { width: 44%; min-width: 118px; }
+      .setting-copy { flex: 1; }
+      .nav-btn { min-width: 0; font-size: 10px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -210,6 +237,20 @@
       <div class="top-actions">
         <button class="install-button" id="installButton" type="button" hidden data-i18n="install">অ্যাপ ইনস্টল</button>
         <button class="icon-button" id="settingsShortcut" type="button" aria-label="সেটিংস" title="সেটিংস">⚙️</button>
+      </div>
+      <div class="modal-backdrop center" id="uploadModal">
+        <form class="modal" id="uploadForm" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+          <h2 id="uploadTitle" data-i18n="uploadVideo">ভিডিও আপলোড</h2>
+          <label class="field"><span data-i18n="chooseVideo">ভিডিও ফাইল নির্বাচন</span><input id="videoInput" name="video" type="file" accept="video/*" required /></label>
+          <p class="upload-hint" data-i18n="uploadHint">ভিডিও এই ডিভাইসে সংরক্ষিত হবে; অন্যরা দেখতে পাবে না।</p>
+          <video class="video-preview" id="videoPreview" controls playsinline hidden></video>
+          <label class="field"><span data-i18n="videoTitle">ভিডিওর শিরোনাম</span><input id="videoTitleInput" name="title" maxlength="80" required /></label>
+          <label class="field"><span data-i18n="videoCaption">ক্যাপশন (ঐচ্ছিক)</span><textarea id="videoCaptionInput" name="caption" maxlength="300"></textarea></label>
+          <div class="modal-actions">
+            <button class="secondary" id="cancelUpload" type="button" data-i18n="cancel">বাতিল</button>
+            <button class="primary" id="publishVideo" type="submit" data-i18n="saveVideo">এই ডিভাইসে সংরক্ষণ</button>
+          </div>
+        </form>
       </div>
     </header>
     <main class="content">
@@ -254,13 +295,31 @@
       <section class="panel-screen" id="profileScreen" aria-labelledby="profileHeading">
         <div class="panel-wrap">
           <h1 class="page-title" id="profileHeading" data-i18n="profile">প্রোফাইল</h1>
-          <div class="card profile-card">
-            <div class="avatar" id="profileAvatar" aria-hidden="true">D</div>
-            <div class="profile-copy">
-              <h2 id="profileName">Digital Motion BD</h2>
-              <p id="profileBio" data-i18n="profilePrompt">আপনার প্রোফাইল পরিচিতি যোগ করুন।</p>
+          <div class="card profile-card has-cover">
+            <div class="profile-cover" id="profileCover">
+              <button class="cover-action" id="changeCover" type="button" data-i18n="changeCover">কভার ছবি বদলান</button>
             </div>
-            <button class="primary" id="editProfile" type="button" data-i18n="editProfile">প্রোফাইল সম্পাদনা</button>
+            <div class="profile-identity">
+              <div class="avatar-wrap">
+                <div class="avatar" id="profileAvatar" aria-hidden="true">D</div>
+                <button class="avatar-action" id="changeAvatar" type="button" aria-label="প্রোফাইল ছবি বদলান">＋</button>
+              </div>
+              <div class="profile-copy">
+                <h2 id="profileName">Digital Motion BD</h2>
+                <p id="profileBio" data-i18n="profilePrompt">আপনার প্রোফাইল পরিচিতি যোগ করুন।</p>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button class="primary" id="editProfile" type="button" data-i18n="editProfile">প্রোফাইল সম্পাদনা</button>
+              <button class="secondary" type="button" data-tab-link="create" data-i18n="uploadVideo">ভিডিও আপলোড</button>
+            </div>
+            <input class="file-input" id="coverInput" type="file" accept="image/*" />
+            <input class="file-input" id="avatarInput" type="file" accept="image/*" />
+          </div>
+          <div class="card">
+            <h2 data-i18n="yourVideos">আপনার ভিডিও</h2>
+            <p class="note" id="profileVideoEmpty" data-i18n="noVideos">এখনো কোনো ভিডিও যোগ করা হয়নি।</p>
+            <div class="profile-videos" id="profileVideos"></div>
           </div>
           <div class="card">
             <h2 data-i18n="yourProfile">আপনার পরিচিতি</h2>
@@ -285,10 +344,19 @@
               <div class="setting-copy"><strong data-i18n="reduceMotion">অ্যানিমেশন কমান</strong><span data-i18n="reduceMotionHint">কম নড়াচড়া পছন্দ করলে চালু করুন।</span></div>
               <label class="switch"><input id="motionSetting" type="checkbox" /><span></span></label>
             </div>
+            <div class="setting-row">
+              <div class="setting-copy"><strong data-i18n="autoplay">ভিডিও স্বয়ংক্রিয় চালান</strong><span data-i18n="autoplayHint">ফিডে এলে ভিডিও নিজে থেকে চলবে।</span></div>
+              <label class="switch"><input id="autoplaySetting" type="checkbox" /><span></span></label>
+            </div>
+            <div class="setting-row">
+              <div class="setting-copy"><strong data-i18n="sound">ভিডিওর শব্দ</strong><span data-i18n="soundHint">ভিডিওর শব্দ চালু বা বন্ধ রাখুন।</span></div>
+              <label class="switch"><input id="soundSetting" type="checkbox" /><span></span></label>
+            </div>
           </div>
           <div class="card">
             <h2 data-i18n="privacy">গোপনীয়তা ও ডেটা</h2>
             <p class="note" data-i18n="privacyNote">এই ডেমোতে প্রোফাইল ও পছন্দ আপনার ডিভাইসের ব্রাউজার স্টোরেজে থাকে। কোনো সার্ভার, লগইন বা ক্লাউড ব্যাকআপ যুক্ত নেই।</p>
+            <p class="note" style="margin-top:10px"><span data-i18n="deviceVideos">আপলোড করা ভিডিও শুধু এই ডিভাইসে থাকে</span> · <strong id="videoStorageUsage">0 MB</strong></p>
             <button class="danger" id="clearData" type="button" style="margin-top:14px" data-i18n="clearData">এই ডিভাইসের ডেটা মুছুন</button>
           </div>
         </div>
@@ -297,7 +365,7 @@
     <nav class="bottom-nav" aria-label="প্রধান নেভিগেশন">
       <button class="nav-btn active" type="button" data-tab="home"><span class="nav-icon">⌂</span><span data-i18n="home">হোম</span></button>
       <button class="nav-btn" type="button" data-tab="explore"><span class="nav-icon">⌕</span><span data-i18n="explore">এক্সপ্লোর</span></button>
-      <button class="nav-btn" type="button" data-tab="create"><span class="nav-icon">＋</span><span data-i18n="create">তৈরি</span></button>
+      <button class="nav-btn create" type="button" data-tab="create" aria-label="ভিডিও আপলোড"><span class="nav-icon">＋</span><span data-i18n="upload">আপলোড</span></button>
       <button class="nav-btn" type="button" data-tab="profile"><span class="nav-icon">◉</span><span data-i18n="profile">প্রোফাইল</span></button>
       <button class="nav-btn" type="button" data-tab="settings"><span class="nav-icon">⚙</span><span data-i18n="settings">সেটিংস</span></button>
     </nav>
@@ -326,11 +394,18 @@
         darkTheme: "ডার্ক", lightTheme: "লাইট", reduceMotion: "অ্যানিমেশন কমান", reduceMotionHint: "কম নড়াচড়া পছন্দ করলে চালু করুন।",
         privacy: "গোপনীয়তা ও ডেটা", privacyNote: "এই ডেমোতে প্রোফাইল ও পছন্দ আপনার ডিভাইসের ব্রাউজার স্টোরেজে থাকে। কোনো সার্ভার, লগইন বা ক্লাউড ব্যাকআপ যুক্ত নেই।",
         clearData: "এই ডিভাইসের ডেটা মুছুন", home: "হোম", explore: "এক্সপ্লোর", create: "তৈরি",
+        upload: "আপলোড", uploadVideo: "ভিডিও আপলোড", chooseVideo: "ভিডিও ফাইল নির্বাচন", uploadHint: "ভিডিও এই ডিভাইসে সংরক্ষিত হবে; অন্যরা দেখতে পাবে না।",
+        videoTitle: "ভিডিওর শিরোনাম", videoCaption: "ক্যাপশন (ঐচ্ছিক)", saveVideo: "এই ডিভাইসে সংরক্ষণ", videoSaved: "ভিডিও এই ডিভাইসে সংরক্ষিত হয়েছে",
+        invalidVideo: "একটি ভিডিও ফাইল নির্বাচন করুন", videoTooLarge: "ভিডিওটি ২০০ MB-এর চেয়ে ছোট হতে হবে", videoStorageError: "ভিডিও সংরক্ষণ করা যায়নি; ডিভাইসের জায়গা পরীক্ষা করুন",
+        yourVideos: "আপনার ভিডিও", noVideos: "এখনো কোনো ভিডিও যোগ করা হয়নি।", deviceVideos: "আপলোড করা ভিডিও শুধু এই ডিভাইসে থাকে",
+        changeCover: "কভার ছবি বদলান", changeAvatar: "প্রোফাইল ছবি বদলান", imageSaved: "ছবি আপডেট হয়েছে", imageError: "ছবিটি সংরক্ষণ করা যায়নি", imageTooLarge: "ছবিটি ১০ MB-এর চেয়ে ছোট হতে হবে",
+        autoplay: "ভিডিও স্বয়ংক্রিয় চালান", autoplayHint: "ফিডে এলে ভিডিও নিজে থেকে চলবে।", sound: "ভিডিওর শব্দ", soundHint: "ভিডিওর শব্দ চালু বা বন্ধ রাখুন।",
+        videoRemoved: "ভিডিও মুছে ফেলা হয়েছে", removeVideo: "ভিডিও মুছুন", confirmRemoveVideo: "এই ভিডিওটি এই ডিভাইস থেকে মুছবেন?",
         displayName: "নাম", bio: "পরিচিতি", cancel: "বাতিল", save: "সংরক্ষণ",
         profileSaved: "প্রোফাইল সংরক্ষিত", settingsSaved: "সেটিংস সংরক্ষিত", dataCleared: "এই ডিভাইসের অ্যাপ ডেটা মুছে ফেলা হয়েছে",
         storageError: "এই ডিভাইসে পরিবর্তন সংরক্ষণ করা যায়নি", confirmClearData: "এই ডিভাইস থেকে প্রোফাইল ও অ্যাপের সেটিংস মুছে ফেলবেন?",
-        createSoon: "ভিডিও প্রকাশের সুবিধা এখনো যুক্ত হয়নি", exploreSoon: "আরও ভিডিও শিগগিরই যোগ হবে", likeAdded: "লাইক দেওয়া হয়েছে", likeRemoved: "লাইক সরানো হয়েছে",
-        shared: "শেয়ার মেনু খোলা হয়েছে", copied: "লিংক কপি হয়েছে", copyFailed: "লিংক কপি করা যায়নি"
+        likeAdded: "লাইক দেওয়া হয়েছে", likeRemoved: "লাইক সরানো হয়েছে",
+        shared: "শেয়ার মেনু খোলা হয়েছে", copied: "লিংক কপি হয়েছে", copyFailed: "লিংক কপি করা যায়নি", localOnlyShare: "এই ভিডিওটি শেয়ার করতে হলে ভিডিও ফাইলটি পাঠান; এটি অনলাইনে আপলোড হয়নি।"
       },
       en: {
         install: "Install app", feedTitle: "Your new short-video feed", feedDescription: "Discover short videos, fresh ideas and creator stories—all in one place.",
@@ -342,18 +417,32 @@
         darkTheme: "Dark", lightTheme: "Light", reduceMotion: "Reduce motion", reduceMotionHint: "Turn on if you prefer less movement.",
         privacy: "Privacy & data", privacyNote: "In this demo, your profile and preferences stay in your device's browser storage. There is no server, sign-in or cloud backup.",
         clearData: "Clear data on this device", home: "Home", explore: "Explore", create: "Create",
+        upload: "Upload", uploadVideo: "Upload a video", chooseVideo: "Choose a video file", uploadHint: "The video is saved on this device only; other people cannot see it.",
+        videoTitle: "Video title", videoCaption: "Caption (optional)", saveVideo: "Save on this device", videoSaved: "Video saved on this device",
+        invalidVideo: "Choose a video file", videoTooLarge: "Video must be smaller than 200 MB", videoStorageError: "Could not save the video; check available device storage",
+        yourVideos: "Your videos", noVideos: "No videos added yet.", deviceVideos: "Uploaded videos stay on this device",
+        changeCover: "Change cover photo", changeAvatar: "Change profile photo", imageSaved: "Photo updated", imageError: "Could not save the photo", imageTooLarge: "Photo must be smaller than 10 MB",
+        autoplay: "Autoplay videos", autoplayHint: "Videos start when they enter the feed.", sound: "Video sound", soundHint: "Choose whether videos play with sound.",
+        videoRemoved: "Video removed", removeVideo: "Remove video", confirmRemoveVideo: "Remove this video from this device?",
         displayName: "Name", bio: "Bio", cancel: "Cancel", save: "Save",
         profileSaved: "Profile saved", settingsSaved: "Settings saved", dataCleared: "App data on this device has been cleared",
         storageError: "Could not save changes on this device", confirmClearData: "Remove the profile and app preferences from this device?",
-        createSoon: "Video publishing is not available yet", exploreSoon: "More videos are coming soon", likeAdded: "Liked", likeRemoved: "Like removed",
-        shared: "Share menu opened", copied: "Link copied", copyFailed: "Could not copy link"
+        likeAdded: "Liked", likeRemoved: "Like removed",
+        shared: "Share menu opened", copied: "Link copied", copyFailed: "Could not copy link", localOnlyShare: "Send the video file to share it; it has not been uploaded online."
       }
     };
     const profileKey = "digitalmotion_profile";
     const settingsKey = "digitalmotion_settings";
-    const defaults = { language: "bn", theme: "dark", reduceMotion: false };
+    const likesKey = "digitalmotion_likes";
+    const defaults = { language: "bn", theme: "dark", reduceMotion: false, autoplay: true, sound: false };
     let settings = { ...defaults };
-    let profile = { name: "", bio: "" };
+    let profile = { name: "", bio: "", avatarId: "", coverId: "" };
+    let videos = [];
+    let mediaDb;
+    let previewUrl = "";
+    let likes = {};
+    let videoObserver;
+    const assetUrls = new Map();
     let installPrompt = null;
     let toastTimer;
     const $ = (id) => document.getElementById(id);
@@ -378,8 +467,11 @@
       $("languageSetting").value = settings.language;
       $("themeSetting").value = settings.theme;
       $("motionSetting").checked = settings.reduceMotion;
+      $("autoplaySetting").checked = settings.autoplay;
+      $("soundSetting").checked = settings.sound;
       $("settingsShortcut").setAttribute("aria-label", text("settings"));
       $("settingsShortcut").title = text("settings");
+      $("changeAvatar").setAttribute("aria-label", text("changeAvatar"));
       $("feed").setAttribute("aria-label", text("home"));
       document.querySelector(".bottom-nav").setAttribute("aria-label", settings.language === "bn" ? "প্রধান নেভিগেশন" : "Main navigation");
       document.querySelectorAll(".act-btn[data-like]").forEach((button) => {
@@ -410,17 +502,367 @@
       $("profileName").textContent = name;
       $("profileBio").textContent = profile.bio || text("profilePrompt");
       $("profileAvatar").textContent = [...name.trim()][0]?.toUpperCase() || "D";
+      $("profileAvatar").style.backgroundImage = "";
+      $("profileCover").style.backgroundImage = "";
+      setAssetBackground("profileAvatar", profile.avatarId);
+      setAssetBackground("profileCover", profile.coverId);
       $("nameInput").value = profile.name;
       $("bioInput").value = profile.bio;
+      renderProfileVideos();
     }
 
     function setTab(tab) {
       document.querySelectorAll(".nav-btn").forEach((button) => button.classList.toggle("active", button.dataset.tab === tab));
-      $("feed").hidden = tab !== "home";
+      $("feed").hidden = tab !== "home" && tab !== "explore";
       $("profileScreen").classList.toggle("active", tab === "profile");
       $("settingsScreen").classList.toggle("active", tab === "settings");
-      if (tab === "create") showToast("createSoon");
-      if (tab === "explore") showToast("exploreSoon");
+      if (tab === "create") openUpload();
+      if (tab === "explore") $("feed").scrollTo({ top: 0, behavior: settings.reduceMotion ? "instant" : "smooth" });
+    }
+
+    function openMediaDb() {
+      if (mediaDb) return Promise.resolve(mediaDb);
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open("digital-motion-media", 1);
+        request.onupgradeneeded = () => {
+          if (!request.result.objectStoreNames.contains("assets")) {
+            request.result.createObjectStore("assets", { keyPath: "id" });
+          }
+        };
+        request.onsuccess = () => {
+          mediaDb = request.result;
+          resolve(mediaDb);
+        };
+        request.onerror = () => reject(request.error || new Error("Unable to open local media storage"));
+      });
+    }
+
+    async function putAsset(asset) {
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("assets", "readwrite");
+        tx.objectStore("assets").put(asset);
+        tx.oncomplete = () => resolve(asset.id);
+        tx.onerror = () => reject(tx.error || new Error("Unable to save media"));
+        tx.onabort = () => reject(tx.error || new Error("Media save was cancelled"));
+      });
+    }
+
+    async function getAsset(id) {
+      if (!id) return null;
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const request = db.transaction("assets").objectStore("assets").get(id);
+        request.onsuccess = () => resolve(request.result || null);
+        request.onerror = () => reject(request.error || new Error("Unable to read media"));
+      });
+    }
+
+    async function getAllAssets() {
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const request = db.transaction("assets").objectStore("assets").getAll();
+        request.onsuccess = () => resolve(request.result || []);
+        request.onerror = () => reject(request.error || new Error("Unable to read saved media"));
+      });
+    }
+
+    async function deleteAsset(id) {
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("assets", "readwrite");
+        tx.objectStore("assets").delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error || new Error("Unable to remove media"));
+      });
+    }
+
+    async function clearAssets() {
+      const db = await openMediaDb();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction("assets", "readwrite");
+        tx.objectStore("assets").clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error || new Error("Unable to clear media"));
+      });
+    }
+
+    async function setAssetBackground(elementId, assetId) {
+      if (!assetId) return;
+      try {
+        const asset = await getAsset(assetId);
+        if (!asset) return;
+        const url = getAssetUrl(asset);
+        $(elementId).style.backgroundImage = `url("${url}")`;
+        if (elementId === "profileAvatar") $("profileAvatar").textContent = "";
+      } catch (error) {
+        console.error("Could not display the saved profile image.", error);
+      }
+    }
+
+    function getAssetUrl(asset) {
+      if (!assetUrls.has(asset.id)) assetUrls.set(asset.id, URL.createObjectURL(asset.blob));
+      return assetUrls.get(asset.id);
+    }
+
+    function createLikeButton(id, count = 0) {
+      const actions = document.createElement("div");
+      actions.className = "actions";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = `act-btn${likes[id] ? " liked" : ""}`;
+      button.dataset.likeId = id;
+      button.setAttribute("aria-label", settings.language === "bn" ? "লাইক" : "Like");
+      button.textContent = likes[id] ? "♥" : "♡";
+      const countElement = document.createElement("span");
+      countElement.className = "act-count";
+      countElement.textContent = String(count + (likes[id] ? 1 : 0));
+      const share = document.createElement("button");
+      share.type = "button";
+      share.className = "act-btn share-button";
+      share.setAttribute("aria-label", settings.language === "bn" ? "শেয়ার" : "Share");
+      share.textContent = "↗";
+      actions.append(button, countElement, share);
+      return actions;
+    }
+
+    function renderUserVideos() {
+      if (videoObserver) videoObserver.disconnect();
+      document.querySelectorAll(".reel[data-video-id]").forEach((element) => element.remove());
+      const feed = $("feed");
+      for (const item of [...videos].sort((a, b) => a.createdAt - b.createdAt)) {
+        const reel = document.createElement("article");
+        reel.className = "reel user-reel";
+        reel.dataset.videoId = item.id;
+        const video = document.createElement("video");
+        video.src = getAssetUrl(item);
+        video.controls = true;
+        video.playsInline = true;
+        video.loop = true;
+        video.autoplay = false;
+        video.muted = !settings.sound;
+        const content = document.createElement("div");
+        content.className = "reel-content";
+        const title = document.createElement("h2");
+        title.textContent = item.title;
+        const caption = document.createElement("p");
+        caption.className = "desc";
+        caption.textContent = item.caption || (settings.language === "bn" ? "এই ডিভাইসে সংরক্ষিত ভিডিও" : "Video saved on this device");
+        const creator = document.createElement("div");
+        creator.className = "creator";
+        const avatar = document.createElement("span");
+        avatar.className = "creator-avatar";
+        avatar.textContent = (profile.name || "DM").trim().slice(0, 2).toUpperCase();
+        const creatorName = document.createElement("span");
+        creatorName.textContent = profile.name || "Digital Motion BD";
+        creator.append(avatar, creatorName);
+        content.append(title, caption, creator);
+        reel.append(video, content, createLikeButton(item.id));
+        feed.prepend(reel);
+      }
+      bindLikeAndShareButtons();
+      if ("IntersectionObserver" in window) {
+        videoObserver = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            const video = entry.target;
+            if (settings.autoplay && entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+              video.play().catch(() => {});
+            } else {
+              video.pause();
+            }
+          }
+        }, { root: feed, threshold: [0, 0.6, 1] });
+        feed.querySelectorAll(".reel[data-video-id] video").forEach((video) => videoObserver.observe(video));
+      }
+    }
+
+    function renderProfileVideos() {
+      const container = $("profileVideos");
+      container.replaceChildren();
+      $("profileVideoEmpty").hidden = videos.length > 0;
+      let totalBytes = 0;
+      for (const item of [...videos].sort((a, b) => b.createdAt - a.createdAt)) {
+        totalBytes += item.blob.size;
+        const card = document.createElement("article");
+        card.className = "profile-video";
+        const video = document.createElement("video");
+        video.src = getAssetUrl(item);
+        video.controls = true;
+        video.playsInline = true;
+        video.muted = true;
+        const title = document.createElement("p");
+        title.textContent = item.title;
+        const actions = document.createElement("div");
+        actions.style.cssText = "display:flex;gap:6px;padding:0 8px 8px";
+        const share = document.createElement("button");
+        share.type = "button";
+        share.className = "secondary profile-share";
+        share.dataset.videoId = item.id;
+        share.textContent = settings.language === "bn" ? "শেয়ার" : "Share";
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "danger profile-remove";
+        remove.dataset.videoId = item.id;
+        remove.textContent = text("removeVideo");
+        actions.append(share, remove);
+        card.append(video, title, actions);
+        container.append(card);
+      }
+      $("videoStorageUsage").textContent = totalBytes < 1024 * 1024
+        ? `${(totalBytes / 1024).toFixed(0)} KB`
+        : `${(totalBytes / (1024 * 1024)).toFixed(1)} MB`;
+      container.querySelectorAll(".profile-share").forEach((button) => button.addEventListener("click", () => shareVideo(button.dataset.videoId)));
+      container.querySelectorAll(".profile-remove").forEach((button) => button.addEventListener("click", async () => {
+        if (!window.confirm(text("confirmRemoveVideo"))) return;
+        try {
+          await deleteAsset(button.dataset.videoId);
+          videos = videos.filter((video) => video.id !== button.dataset.videoId);
+          delete likes[button.dataset.videoId];
+          localStorage.setItem(likesKey, JSON.stringify(likes));
+          const oldUrl = assetUrls.get(button.dataset.videoId);
+          if (oldUrl) URL.revokeObjectURL(oldUrl);
+          assetUrls.delete(button.dataset.videoId);
+          renderUserVideos();
+          renderProfileVideos();
+          showToast("videoRemoved");
+        } catch (error) {
+          console.error("Could not remove the saved video.", error);
+          showToast("videoStorageError");
+        }
+      }));
+    }
+
+    function loadLikes() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(likesKey) || "{}");
+        if (saved && typeof saved === "object" && !Array.isArray(saved)) likes = saved;
+      } catch (error) {
+        console.error("Could not load saved likes.", error);
+      }
+    }
+
+    function bindLikeAndShareButtons() {
+      document.querySelectorAll(".act-btn[data-like], .act-btn[data-like-id]").forEach((button) => {
+        if (button.dataset.bound === "true") return;
+        const id = button.dataset.likeId || `sample-${button.dataset.like}`;
+        const liked = Boolean(likes[id]);
+        button.classList.toggle("liked", liked);
+        button.textContent = liked ? "♥" : "♡";
+        const initialCount = Number(button.dataset.like || 0);
+        button.nextElementSibling.textContent = String(initialCount + (liked ? 1 : 0));
+        button.dataset.bound = "true";
+        button.addEventListener("click", () => {
+          const liked = !likes[id];
+          if (liked) likes[id] = true;
+          else delete likes[id];
+          try {
+            localStorage.setItem(likesKey, JSON.stringify(likes));
+          } catch (error) {
+            console.error("Could not save your likes on this device.", error);
+            showToast("storageError");
+          }
+          button.classList.toggle("liked", liked);
+          button.textContent = liked ? "♥" : "♡";
+          const count = button.nextElementSibling;
+          const base = Number(button.dataset.like || 0);
+          count.textContent = String(base + (liked ? 1 : 0));
+          showToast(liked ? "likeAdded" : "likeRemoved");
+        });
+      });
+      document.querySelectorAll(".share-button").forEach((button) => {
+        if (button.dataset.bound === "true") return;
+        button.dataset.bound = "true";
+        button.addEventListener("click", () => shareVideo(button.closest("[data-video-id]")?.dataset.videoId));
+      });
+    }
+
+    function openUpload() {
+      $("uploadModal").classList.add("open");
+      $("videoInput").focus();
+    }
+
+    function closeUpload() {
+      $("uploadModal").classList.remove("open");
+      $("uploadForm").reset();
+      $("videoPreview").hidden = true;
+      $("videoPreview").removeAttribute("src");
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = "";
+    }
+
+    async function shareVideo(videoId) {
+      if (videoId) {
+        const item = videos.find((video) => video.id === videoId);
+        if (item && navigator.canShare && navigator.share) {
+          const file = new File([item.blob], item.fileName, { type: item.blob.type });
+          if (navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({ files: [file], title: item.title, text: item.caption });
+              return;
+            } catch (error) {
+              if (error.name === "AbortError") return;
+              console.error("Could not share the video file.", error);
+            }
+          }
+        }
+      }
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Digital Motion BD", text: text("localOnlyShare"), url: window.location.href });
+          showToast("shared");
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+          console.error("Could not open the share menu.", error);
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast("copied");
+      } catch (error) {
+        console.error("Could not copy the app link.", error);
+        showToast("copyFailed");
+      }
+    }
+
+    async function loadLocalMedia() {
+      try {
+        const assets = await getAllAssets();
+        videos = assets.filter((asset) => asset.kind === "video" && asset.blob instanceof Blob);
+        renderUserVideos();
+        renderProfileVideos();
+        if (profile.avatarId && !assets.some((asset) => asset.id === profile.avatarId)) profile.avatarId = "";
+        if (profile.coverId && !assets.some((asset) => asset.id === profile.coverId)) profile.coverId = "";
+        renderProfile();
+      } catch (error) {
+        console.error("Could not load videos from this device.", error);
+        showToast("videoStorageError");
+      }
+    }
+
+    async function saveProfileImage(file, kind) {
+      if (!file || !file.type.startsWith("image/")) {
+        showToast("imageError");
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        showToast("imageTooLarge");
+        return;
+      }
+      const id = `${kind}-${crypto.randomUUID()}`;
+      try {
+        await putAsset({ id, kind, blob: file, fileName: file.name, createdAt: Date.now() });
+        const oldId = kind === "avatar" ? profile.avatarId : profile.coverId;
+        if (kind === "avatar") profile.avatarId = id;
+        else profile.coverId = id;
+        localStorage.setItem(profileKey, JSON.stringify(profile));
+        if (oldId) await deleteAsset(oldId);
+        renderProfile();
+        showToast("imageSaved");
+      } catch (error) {
+        console.error("Could not save the profile photo on this device.", error);
+        showToast("imageError");
+      }
     }
 
     function loadPreferences() {
@@ -430,11 +872,15 @@
           if (["bn", "en"].includes(savedSettings.language)) settings.language = savedSettings.language;
           if (["dark", "light"].includes(savedSettings.theme)) settings.theme = savedSettings.theme;
           if (typeof savedSettings.reduceMotion === "boolean") settings.reduceMotion = savedSettings.reduceMotion;
+          if (typeof savedSettings.autoplay === "boolean") settings.autoplay = savedSettings.autoplay;
+          if (typeof savedSettings.sound === "boolean") settings.sound = savedSettings.sound;
         }
         const savedProfile = JSON.parse(localStorage.getItem(profileKey) || "null");
         if (savedProfile && typeof savedProfile === "object") {
           profile.name = typeof savedProfile.name === "string" ? savedProfile.name : "";
           profile.bio = typeof savedProfile.bio === "string" ? savedProfile.bio : "";
+          profile.avatarId = typeof savedProfile.avatarId === "string" ? savedProfile.avatarId : "";
+          profile.coverId = typeof savedProfile.coverId === "string" ? savedProfile.coverId : "";
         }
       } catch (error) {
         console.error("Could not load saved app preferences.", error);
@@ -443,6 +889,7 @@
     }
 
     document.querySelectorAll(".nav-btn").forEach((button) => button.addEventListener("click", () => setTab(button.dataset.tab)));
+    document.querySelectorAll("[data-tab-link]").forEach((button) => button.addEventListener("click", () => setTab(button.dataset.tabLink)));
     $("settingsShortcut").addEventListener("click", () => setTab("settings"));
     document.querySelector("[data-open-settings]").addEventListener("click", () => setTab("settings"));
     $("editProfile").addEventListener("click", () => {
@@ -456,7 +903,7 @@
     });
     $("profileForm").addEventListener("submit", (event) => {
       event.preventDefault();
-      profile = { name: $("nameInput").value.trim(), bio: $("bioInput").value.trim() };
+      profile = { ...profile, name: $("nameInput").value.trim(), bio: $("bioInput").value.trim() };
       try {
         localStorage.setItem(profileKey, JSON.stringify(profile));
       } catch (error) {
@@ -481,49 +928,105 @@
       settings.reduceMotion = event.target.checked;
       saveSettings(true);
     });
-    $("clearData").addEventListener("click", () => {
+    $("autoplaySetting").addEventListener("change", (event) => {
+      settings.autoplay = event.target.checked;
+      saveSettings(true);
+      renderUserVideos();
+    });
+    $("soundSetting").addEventListener("change", (event) => {
+      settings.sound = event.target.checked;
+      saveSettings(true);
+      renderUserVideos();
+    });
+    $("changeCover").addEventListener("click", () => $("coverInput").click());
+    $("changeAvatar").addEventListener("click", () => $("avatarInput").click());
+    $("coverInput").addEventListener("change", (event) => saveProfileImage(event.target.files[0], "cover"));
+    $("avatarInput").addEventListener("change", (event) => saveProfileImage(event.target.files[0], "avatar"));
+    $("videoInput").addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = "";
+      $("videoPreview").hidden = true;
+      if (!file) return;
+      if (!file.type.startsWith("video/")) {
+        event.target.value = "";
+        showToast("invalidVideo");
+        return;
+      }
+      if (file.size > 200 * 1024 * 1024) {
+        event.target.value = "";
+        showToast("videoTooLarge");
+        return;
+      }
+      previewUrl = URL.createObjectURL(file);
+      $("videoPreview").src = previewUrl;
+      $("videoPreview").hidden = false;
+      if (!$("videoTitleInput").value) $("videoTitleInput").value = file.name.replace(/\.[^.]+$/, "").slice(0, 80);
+    });
+    $("cancelUpload").addEventListener("click", closeUpload);
+    $("uploadModal").addEventListener("click", (event) => {
+      if (event.target === $("uploadModal")) closeUpload();
+    });
+    $("uploadForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const file = $("videoInput").files[0];
+      if (!file || !file.type.startsWith("video/")) {
+        showToast("invalidVideo");
+        return;
+      }
+      if (file.size > 200 * 1024 * 1024) {
+        showToast("videoTooLarge");
+        return;
+      }
+      $("publishVideo").disabled = true;
+      try {
+        const id = `video-${crypto.randomUUID()}`;
+        const item = {
+          id,
+          kind: "video",
+          blob: file,
+          fileName: file.name,
+          title: $("videoTitleInput").value.trim() || file.name,
+          caption: $("videoCaptionInput").value.trim(),
+          createdAt: Date.now()
+        };
+        await putAsset(item);
+        videos.unshift(item);
+        renderUserVideos();
+        renderProfileVideos();
+        closeUpload();
+        setTab("home");
+        showToast("videoSaved");
+      } catch (error) {
+        console.error("Could not save the video on this device.", error);
+        showToast("videoStorageError");
+      } finally {
+        $("publishVideo").disabled = false;
+      }
+    });
+    $("clearData").addEventListener("click", async () => {
       if (!window.confirm(text("confirmClearData"))) return;
       try {
         localStorage.removeItem(profileKey);
         localStorage.removeItem(settingsKey);
+        localStorage.removeItem(likesKey);
+        await clearAssets();
       } catch (error) {
         console.error("Could not clear app data from this device.", error);
-        showToast("storageError");
+        showToast("videoStorageError");
         return;
       }
+      assetUrls.forEach((url) => URL.revokeObjectURL(url));
+      assetUrls.clear();
       profile = { name: "", bio: "" };
+      videos = [];
+      likes = {};
       settings = { ...defaults };
       saveSettings();
       renderProfile();
+      renderUserVideos();
       showToast("dataCleared");
     });
-    document.querySelectorAll(".act-btn[data-like]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const liked = button.classList.toggle("liked");
-        button.textContent = liked ? "♥" : "♡";
-        button.nextElementSibling.textContent = String(Number(button.dataset.like) + (liked ? 1 : 0));
-        showToast(liked ? "likeAdded" : "likeRemoved");
-      });
-    });
-    document.querySelectorAll(".share-button").forEach((button) => button.addEventListener("click", async () => {
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "Digital Motion BD", url: window.location.href });
-          showToast("shared");
-          return;
-        } catch (error) {
-          if (error.name === "AbortError") return;
-          console.error("Could not open the share menu.", error);
-        }
-      }
-      try {
-        await navigator.clipboard.writeText(window.location.href);
-        showToast("copied");
-      } catch (error) {
-        console.error("Could not copy the app link.", error);
-        showToast("copyFailed");
-      }
-    }));
     window.addEventListener("beforeinstallprompt", (event) => {
       event.preventDefault();
       installPrompt = event;
@@ -543,8 +1046,11 @@
     }
 
     loadPreferences();
+    loadLikes();
+    bindLikeAndShareButtons();
     applySettings();
     renderProfile();
+    loadLocalMedia();
   </script>
 </body>
 </html>

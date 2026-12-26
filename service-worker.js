@@ -1,4 +1,4 @@
-const CACHE_NAME = "digital-motion-shell-v1";
+const CACHE_NAME = "digital-motion-shell-v2";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -24,6 +24,18 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET" || new URL(event.request.url).origin !== self.location.origin) return;
+  if (event.request.mode === "navigate" || /\.html$/i.test(new URL(event.request.url).pathname)) {
+    event.respondWith(
+      fetch(event.request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      }).catch(() => caches.match(event.request).then((cached) => cached || caches.match("./Solaimanreels.html")))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request).then((response) => {
       if (response.ok) {
